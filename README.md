@@ -1,6 +1,6 @@
 # Beach Weather
 
-[![Marketplace](https://img.shields.io/badge/Marketplace%20%7C%20HACS-Custom-orange.svg)](https://www.hacs.xyz/docs/marketplace/)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=LuckyTriple7&repository=ha-beach-weather&category=integration)
 [![Version](https://img.shields.io/github/v/release/LuckyTriple7/ha-beach-weather)](https://github.com/LuckyTriple7/ha-beach-weather/releases)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/luckytriple7)
@@ -14,29 +14,23 @@ Home Assistant custom integration for beach and water conditions (water temperat
 - Any number of locations, each its own config entry — enter coordinates manually or pick them on a map
 - Water temperature, wave height/period, wind speed/gusts/direction, plus a computed "bathing conditions" sensor
 - A standard HA `weather.<slug>` entity per location with hourly + daily forecast, for the native weather card
-- Matching Lovelace card, [Beach Weather Card](https://github.com/LuckyTriple7/ha-beach-weather-card) (`custom:beach-weather-card`) — freely position sensor values over a beach photo; installed separately from the Marketplace (HACS on Home Assistant 2026.10 and older)
+- Matching Lovelace card, [Beach Weather Card](https://github.com/LuckyTriple7/ha-beach-weather-card) (`custom:beach-weather-card`) — freely position sensor values over a beach photo; installed separately from the Marketplace
 - All requests across every location are routed through a single shared rate limiter, so having many locations configured never bursts Open-Meteo with parallel requests (avoids HTTP 403)
 - Automatic error backoff on 403/429 responses
 - Fully configured through the HA UI, no YAML required
 - Configurable polling interval (default 900s / 15 min, matching Open-Meteo's update cadence)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation via the Marketplace
 
-**Home Assistant 2026.11 and newer** — HACS is built in as the **Marketplace**:
+Requires Home Assistant 2026.11 or newer.
 
-1. Open **Settings → Marketplace**
-2. Select **Add from link** (top right)
-3. Enter `LuckyTriple7/ha-beach-weather` under **GitHub link** → **Add**
-4. On the repository page select **Install** and confirm
-5. Restart Home Assistant if the Marketplace asks for it
+[![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=LuckyTriple7&repository=ha-beach-weather&category=integration)
 
-**Home Assistant 2026.10 and older** — via HACS:
-
-1. Open HACS → **Integrations** → Menu (⋮) → **Custom repositories**
-2. Enter URL: `https://github.com/LuckyTriple7/ha-beach-weather`
-3. Category: **Integration** → **Add**
-4. Search for **Beach Weather** → **Download**
-5. Restart Home Assistant
+1. Select the button above — or open **Settings → Marketplace** and search for **Beach Weather**
+2. Select **Install** and confirm
+3. Restart Home Assistant if the Marketplace asks for it
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -48,7 +42,7 @@ Home Assistant custom integration for beach and water conditions (water temperat
 
 Add the integration again for each additional location. All auto-suggestions are best-effort (Nominatim for place search/name, nearest OSM coastline segment via Overpass for the orientation) — review them before saving, especially the orientation on bays or complex coastlines.
 
-> After updating via the Marketplace or HACS, **restart Home Assistant** (not just reload the integration) — new translation strings (like this field's label) are only picked up on a full restart.
+> After updating via the Marketplace, **restart Home Assistant** (not just reload the integration) — new translation strings (like this field's label) are only picked up on a full restart.
 
 ## Entities
 
@@ -110,7 +104,7 @@ The card has its own repository: **[Beach Weather Card](https://github.com/Lucky
 
 ![Beach Weather Card](images/beach-weather-card.webp)
 
-Install it like the integration — under **Settings → Marketplace** → **Add from link** → `LuckyTriple7/ha-beach-weather-card` (Home Assistant 2026.11 and newer), or from HACS → **Dashboard** → **Beach Weather Card** (2026.10 and older). The Marketplace or HACS registers the Lovelace resource itself; this integration does not write to your resource store.
+Install it like the integration — [open it in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=LuckyTriple7&repository=ha-beach-weather-card&category=plugin), or search for **Beach Weather Card** under **Settings → Marketplace**. The Marketplace registers the Lovelace resource itself; this integration does not write to your resource store.
 
 ### Upgrading from 0.24.0 or earlier
 
@@ -118,7 +112,7 @@ The card used to ship inside this integration, which registered a Lovelace resou
 
 **Install the card first, then update the integration** — that way the card is never missing:
 
-1. Install **Beach Weather Card**: **Settings → Marketplace** → **Add from link** → `LuckyTriple7/ha-beach-weather-card` (2026.11 and newer), or in HACS → ⋮ → **Custom repositories** → URL `https://github.com/LuckyTriple7/ha-beach-weather-card`, category **Dashboard** (2026.10 and older)
+1. Install **Beach Weather Card**: [open it in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=LuckyTriple7&repository=ha-beach-weather-card&category=plugin), or search for it under **Settings → Marketplace**
 2. Update this integration and restart Home Assistant. The old resource is removed on that start
 3. Reload the browser (Ctrl+F5 / Cmd+Shift+R)
 
